@@ -14,6 +14,7 @@ inc = include_directories('include')
 
 libdeltafst = static_library('deltafst',
   'src/lib/deltafst.c',
+  'src/lib/root.c',
   include_directories : inc,
   c_args : ['-DDFST_VERSION="@0@"'.format(meson.project_version())],
 )
