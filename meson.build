@@ -30,3 +30,10 @@ executable('deltafst-mcp',
   include_directories : inc,
   link_with : libdeltafst,
 )
+
+test_root = executable('test_root',
+  'tests/test_root.c',
+  include_directories : inc,
+  link_with : libdeltafst,
+)
+test('root', test_root, args : [meson.current_source_dir() / 'tests' / 'fixtures' / 'root'])
