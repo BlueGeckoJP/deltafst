@@ -6,10 +6,15 @@
 
 #include "deltafst.h"
 
+static const char* const default_excludes[] = {".ssh", ".gnupg", ".env", NULL};
+
 static const char* errmsg(int err)
 {
     if (err == -EXDEV) {
         return "path escapes the root";
+    }
+    if (err == -ELOOP) {
+        return "path goes through a symlink";
     }
 
     return strerror(-err);
@@ -19,7 +24,7 @@ static int cmd_cat(const char* root_path, const char* relpath)
 {
     struct dfst_root root;
 
-    int err = dfst_root_init(&root, root_path);
+    int err = dfst_root_init(&root, root_path, default_excludes);
     if (err != 0) {
         fprintf(stderr, "deltafst: %s: %s\n", root_path, errmsg(err));
         return 1;
