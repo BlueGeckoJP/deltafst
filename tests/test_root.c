@@ -5,9 +5,6 @@
 #include "deltafst.h"
 #include "test.h"
 
-static const char* const default_excludes[] = {".ssh", ".env", "*.pem", NULL};
-static const char* const empty_excludes[] = {NULL};
-
 int main(int argc, char** argv)
 {
     if (argc != 2) {

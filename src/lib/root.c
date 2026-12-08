@@ -6,8 +6,9 @@
 #include <unistd.h>
 
 #include "deltafst.h"
+#include "internal.h"
 
-static bool is_excluded(const struct dfst_root* root, const char* relpath)
+bool dfst_is_excluded(const struct dfst_root* root, const char* relpath)
 {
     if (root->excludes == NULL) {
         return false;
@@ -71,7 +72,7 @@ void dfst_root_close(struct dfst_root* root)
 
 int dfst_root_open(const struct dfst_root* root, const char* relpath, int flags)
 {
-    if (is_excluded(root, relpath)) {
+    if (dfst_is_excluded(root, relpath)) {
         return -ENOENT;
     }
 

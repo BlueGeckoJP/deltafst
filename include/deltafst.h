@@ -1,6 +1,8 @@
 #ifndef DELTAFST_H
 #define DELTAFST_H
 
+#include <dirent.h>
+
 /* Return libdeltafst's version string (example: "0.1.0") */
 const char* dfst_version(void);
 
@@ -31,5 +33,28 @@ void dfst_root_close(struct dfst_root* root);
  * Returns an fd on success, -errno on failure.
  */
 int dfst_root_open(const struct dfst_root* root, const char* relpath, int flags);
+
+/* An open directory inside a root, for listing its entries */
+struct dfst_dir {
+    DIR* dir;                     /* from fdopendir(3), or NULL */
+    const struct dfst_root* root; /* for exclude patterns */
+};
+
+/*
+ * Open the directory relpath ("." for the root itself) for listing.
+ * The same rules as dfst_root_open() apply. Returns 0 on success, -errno on failure.
+ * On failure d->dir is set to NULL, so dfst_dir_close() is always safe to call.
+ */
+int dfst_dir_open(struct dfst_dir* d, const struct dfst_root* root, const char* relpath);
+
+/*
+ * Read the next entry. ".", ".." and excluded entries are skipped.
+ * On success *name is the entry name (valid until the next call) and *type is a DT_* value.
+ * Returns 1 if an entry was read, 0 at the end, -errno on failure.
+ */
+int dfst_dir_next(struct dfst_dir* d, const char** name, unsigned char* type);
+
+/* Close the directory. Safe to call more than once. */
+void dfst_dir_close(struct dfst_dir* d);
 
 #endif

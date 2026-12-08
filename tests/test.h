@@ -3,6 +3,9 @@
 
 #include <stdio.h>
 
+static const char* const default_excludes[] = {".ssh", ".env", "*.pem", NULL};
+static const char* const empty_excludes[] = {NULL};
+
 /* Number of failed CHECKs in this test program */
 static int test_failures = 0;
 
